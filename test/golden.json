@@ -1484,6 +1484,24 @@
   },
   {
     "profile": "UsernameCasePreserved",
+    "input": "x\uffe3x",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCasePreserved",
+    "input": "x\uffe3",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCasePreserved",
+    "input": "\uffe3x",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCasePreserved",
     "input": "\u00b7",
     "output": null,
     "error": "DISALLOWED/middle_dot"
@@ -3436,6 +3454,24 @@
   {
     "profile": "UsernameCaseMapped",
     "input": "\uffe3",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCaseMapped",
+    "input": "x\uffe3x",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCaseMapped",
+    "input": "x\uffe3",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCaseMapped",
+    "input": "\uffe3x",
     "output": null,
     "error": "DISALLOWED/has_compat"
   },
@@ -5397,6 +5433,24 @@
   },
   {
     "profile": "OpaqueString",
+    "input": "x\uffe3x",
+    "output": "x\uffe3x",
+    "error": null
+  },
+  {
+    "profile": "OpaqueString",
+    "input": "x\uffe3",
+    "output": "x\uffe3",
+    "error": null
+  },
+  {
+    "profile": "OpaqueString",
+    "input": "\uffe3x",
+    "output": "\uffe3x",
+    "error": null
+  },
+  {
+    "profile": "OpaqueString",
     "input": "\u00b7",
     "output": null,
     "error": "DISALLOWED/middle_dot"
@@ -7354,6 +7408,24 @@
   },
   {
     "profile": "NicknameCaseMapped",
+    "input": "x\uffe3x",
+    "output": "x \u0304x",
+    "error": null
+  },
+  {
+    "profile": "NicknameCaseMapped",
+    "input": "x\uffe3",
+    "output": "x \u0304",
+    "error": null
+  },
+  {
+    "profile": "NicknameCaseMapped",
+    "input": "\uffe3x",
+    "output": "\u0304x",
+    "error": null
+  },
+  {
+    "profile": "NicknameCaseMapped",
     "input": "\u00b7",
     "output": null,
     "error": "DISALLOWED/middle_dot"
@@ -9306,6 +9378,24 @@
   {
     "profile": "UsernameCaseMapped:ToLower",
     "input": "\uffe3",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCaseMapped:ToLower",
+    "input": "x\uffe3x",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCaseMapped:ToLower",
+    "input": "x\uffe3",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCaseMapped:ToLower",
+    "input": "\uffe3x",
     "output": null,
     "error": "DISALLOWED/has_compat"
   },
@@ -11267,6 +11357,24 @@
   },
   {
     "profile": "NicknameCasePreserved",
+    "input": "x\uffe3x",
+    "output": "x \u0304x",
+    "error": null
+  },
+  {
+    "profile": "NicknameCasePreserved",
+    "input": "x\uffe3",
+    "output": "x \u0304",
+    "error": null
+  },
+  {
+    "profile": "NicknameCasePreserved",
+    "input": "\uffe3x",
+    "output": "\u0304x",
+    "error": null
+  },
+  {
+    "profile": "NicknameCasePreserved",
     "input": "\u00b7",
     "output": null,
     "error": "DISALLOWED/middle_dot"
@@ -13220,6 +13328,24 @@
     "profile": "NicknameCaseMapped:ToLower",
     "input": "\uffe3",
     "output": "\u0304",
+    "error": null
+  },
+  {
+    "profile": "NicknameCaseMapped:ToLower",
+    "input": "x\uffe3x",
+    "output": "x \u0304x",
+    "error": null
+  },
+  {
+    "profile": "NicknameCaseMapped:ToLower",
+    "input": "x\uffe3",
+    "output": "x \u0304",
+    "error": null
+  },
+  {
+    "profile": "NicknameCaseMapped:ToLower",
+    "input": "\uffe3x",
+    "output": "\u0304x",
     "error": null
   },
   {
@@ -15180,6 +15306,24 @@
   },
   {
     "profile": "FreeFormClass",
+    "input": "x\uffe3x",
+    "output": "x\uffe3x",
+    "error": null
+  },
+  {
+    "profile": "FreeFormClass",
+    "input": "x\uffe3",
+    "output": "x\uffe3",
+    "error": null
+  },
+  {
+    "profile": "FreeFormClass",
+    "input": "\uffe3x",
+    "output": "\uffe3x",
+    "error": null
+  },
+  {
+    "profile": "FreeFormClass",
     "input": "\u00b7",
     "output": null,
     "error": "DISALLOWED/middle_dot"
@@ -17136,6 +17280,24 @@
   },
   {
     "profile": "IdentifierClass",
+    "input": "x\uffe3x",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "IdentifierClass",
+    "input": "x\uffe3",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "IdentifierClass",
+    "input": "\uffe3x",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "IdentifierClass",
     "input": "\u00b7",
     "output": null,
     "error": "DISALLOWED/middle_dot"
@@ -19087,6 +19249,24 @@
   {
     "profile": "UsernameCaseMapped:CaseFold",
     "input": "\uffe3",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCaseMapped:CaseFold",
+    "input": "x\uffe3x",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCaseMapped:CaseFold",
+    "input": "x\uffe3",
+    "output": null,
+    "error": "DISALLOWED/has_compat"
+  },
+  {
+    "profile": "UsernameCaseMapped:CaseFold",
+    "input": "\uffe3x",
     "output": null,
     "error": "DISALLOWED/has_compat"
   },
@@ -21044,6 +21224,24 @@
     "profile": "NicknameCaseMapped:CaseFold",
     "input": "\uffe3",
     "output": "\u0304",
+    "error": null
+  },
+  {
+    "profile": "NicknameCaseMapped:CaseFold",
+    "input": "x\uffe3x",
+    "output": "x \u0304x",
+    "error": null
+  },
+  {
+    "profile": "NicknameCaseMapped:CaseFold",
+    "input": "x\uffe3",
+    "output": "x \u0304",
+    "error": null
+  },
+  {
+    "profile": "NicknameCaseMapped:CaseFold",
+    "input": "\uffe3x",
+    "output": "\u0304x",
     "error": null
   },
   {

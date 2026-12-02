@@ -340,6 +340,11 @@ Juliet\u05d1
 \ufe7e
 \uffe3
 
+# U+FFE3 decomposes into "SPACE U+0304". Test delimited versions.
+x\uffe3x
+x\uffe3
+\uffe3x
+
 # middle_dot
 # https://www.ietf.org/mail-archive/web/precis/current/msg01169.html
 
