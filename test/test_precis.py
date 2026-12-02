@@ -348,12 +348,12 @@ class TestPrecisContextRule(unittest.TestCase):
 class TestPrecisUnicodeData(unittest.TestCase):
     def test_width_map(self):
         self.assertEqual(
-            UCD.width_map("\uff00\uff01\uff02\uffe3\uffef"), '\uff00!"\uffe3\uffef'
+            UCD.width_map("\uff00\uff01\uff02\uffe3\uffef"), '\uff00!"\u00af\uffef'
         )
 
     def test_width_map_ffe3(self):
         # U+FFE3 is an interesting edge case. See GH issue #53.
-        self.assertEqual("\uffe3", "\uffe3")
+        self.assertEqual(UCD.width_map("\uffe3"), "\u00af")
 
     def test_width_map_complete(self):
         # Test width_map on complete range: U+FF00 - U+FFEF (inclusive).
@@ -373,7 +373,7 @@ class TestPrecisUnicodeData(unittest.TestCase):
             b"\\u1112\\uffbf\\uffc0\\uffc1\\u1161\\u1162\\u1163\\u1164\\u1165\\u1166"
             b"\\uffc8\\uffc9\\u1167\\u1168\\u1169\\u116a\\u116b\\u116c\\uffd0\\uffd1"
             b"\\u116d\\u116e\\u116f\\u1170\\u1171\\u1172\\uffd8\\uffd9\\u1173\\u1174"
-            b"\\u1175\\uffdd\\uffde\\uffdf\\xa2\\xa3\\xac\\uffe3\\xa6\\xa5\\u20a9"
+            b"\\u1175\\uffdd\\uffde\\uffdf\\xa2\\xa3\\xac\\xaf\\xa6\\xa5\\u20a9"
             b"\\uffe7\\u2502\\u2190\\u2191\\u2192\\u2193\\u25a0\\u25cb\\uffef"
         )
         actual = UCD.width_map(data).encode("unicode-escape")
