@@ -1,5 +1,12 @@
 # Changelog
 
+## NEXT
+
+-   Internally adjust the `width_map` of U+FFE3 to U+00AF for correctness.
+    This has no external effect; the error is still `DISALLOWED/has_compat`
+    for Username profiles. (Issue #53)
+-   Update internal tables for Unicode 18.0.
+
 ## 1.1.2
 
 -   Update internal tables for Unicode 17.0.

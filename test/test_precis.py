@@ -348,8 +348,36 @@ class TestPrecisContextRule(unittest.TestCase):
 class TestPrecisUnicodeData(unittest.TestCase):
     def test_width_map(self):
         self.assertEqual(
-            UCD.width_map("\uff00\uff01\uff02\uffe3\uffef"), '\uff00!"\uffe3\uffef'
+            UCD.width_map("\uff00\uff01\uff02\uffe3\uffef"), '\uff00!"\u00af\uffef'
         )
+
+    def test_width_map_ffe3(self):
+        # U+FFE3 is an interesting edge case. See GH issue #53.
+        self.assertEqual(UCD.width_map("\uffe3"), "\u00af")
+
+    def test_width_map_complete(self):
+        # Test width_map on complete range: U+FF00 - U+FFEF (inclusive).
+        data = "".join(chr(i) for i in range(0xFF00, 0xFFF0))
+        expected = (
+            b"\\uff00!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]"
+            b"^_`abcdefghijklmnopqrstuvwxyz{|}~\\u2985\\u2986\\u3002\\u300c\\u300d"
+            b"\\u3001\\u30fb\\u30f2\\u30a1\\u30a3\\u30a5\\u30a7\\u30a9\\u30e3\\u30e5"
+            b"\\u30e7\\u30c3\\u30fc\\u30a2\\u30a4\\u30a6\\u30a8\\u30aa\\u30ab\\u30ad"
+            b"\\u30af\\u30b1\\u30b3\\u30b5\\u30b7\\u30b9\\u30bb\\u30bd\\u30bf\\u30c1"
+            b"\\u30c4\\u30c6\\u30c8\\u30ca\\u30cb\\u30cc\\u30cd\\u30ce\\u30cf\\u30d2"
+            b"\\u30d5\\u30d8\\u30db\\u30de\\u30df\\u30e0\\u30e1\\u30e2\\u30e4\\u30e6"
+            b"\\u30e8\\u30e9\\u30ea\\u30eb\\u30ec\\u30ed\\u30ef\\u30f3\\u3099\\u309a"
+            b"\\u1160\\u1100\\u1101\\u11aa\\u1102\\u11ac\\u11ad\\u1103\\u1104\\u1105"
+            b"\\u11b0\\u11b1\\u11b2\\u11b3\\u11b4\\u11b5\\u111a\\u1106\\u1107\\u1108"
+            b"\\u1121\\u1109\\u110a\\u110b\\u110c\\u110d\\u110e\\u110f\\u1110\\u1111"
+            b"\\u1112\\uffbf\\uffc0\\uffc1\\u1161\\u1162\\u1163\\u1164\\u1165\\u1166"
+            b"\\uffc8\\uffc9\\u1167\\u1168\\u1169\\u116a\\u116b\\u116c\\uffd0\\uffd1"
+            b"\\u116d\\u116e\\u116f\\u1170\\u1171\\u1172\\uffd8\\uffd9\\u1173\\u1174"
+            b"\\u1175\\uffdd\\uffde\\uffdf\\xa2\\xa3\\xac\\xaf\\xa6\\xa5\\u20a9"
+            b"\\uffe7\\u2502\\u2190\\u2191\\u2192\\u2193\\u25a0\\u25cb\\uffef"
+        )
+        actual = UCD.width_map(data).encode("unicode-escape")
+        self.assertEqual(actual, expected)
 
     def test_replace_whitespace(self):
         self.assertEqual(

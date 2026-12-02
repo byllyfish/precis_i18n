@@ -52,6 +52,9 @@ class UnicodeData:
     def width_map(self, value):
         """Map half-width and full-width chars to their compat equivs.
 
+        U+FFE3 [FULLWIDTH MACRON] is a special case when using the NFKC
+        algorithm here.
+
         Args:
             value (str): Value to transform.
 
@@ -63,7 +66,11 @@ class UnicodeData:
             char = m.group(0)
             assert len(char) == 1
             norm = self._ucd.normalize("NFKC", char)
-            return norm if len(norm) == 1 else char
+            if len(norm) == 1:
+                return norm
+            if char == "\uffe3":  # special case for FULLWIDTH MACRON
+                return "\u00af"
+            return char
 
         return self._halfwidth_chars.sub(_decompose, value)
 
