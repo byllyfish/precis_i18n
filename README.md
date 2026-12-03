@@ -108,7 +108,8 @@ case-insensitive comparison.
 The `CaseMapped` profiles use Unicode `ToLower` per the latest RFC.
 Previous versions of this package used Unicode Default Case Folding.
 There are CaseMapped variants for different case transformations. These
-profile names are deprecated:
+four profile names are **deprecated**. Support for them will be removed
+in future versions:
 
 -   UsernameCaseMapped:ToLower
 -   UsernameCaseMapped:CaseFold
