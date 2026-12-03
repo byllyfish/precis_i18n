@@ -47,6 +47,9 @@ class Profile:
 
         If `value` is bytes, it's first decoded as UTF-8 to a string.
 
+        The enforcement operation always applies the behavioral rules from the
+        base string class last, as specified by RFC 8264, Section 7.
+
         Args:
             value (Union[str, bytes]): String value to enforce.
 
@@ -67,11 +70,19 @@ class Profile:
         # Make sure the resulting value is not empty.
         if not temp:
             raise_error(self.name, value, -1, "empty")
-        # Apply behavioral rules from the base string class last.
+
+        # Apply behavioral rules from the base string class last per RFC 8264
+        # section 7 (Order of Operations). It is possible to read RFC 8265
+        # as asserting a different order. However, it is essential to check
+        # the IdentifierClass/FreeformClass last. See this thread in the PRECIS
+        # IETF mailing list for clarification regarding RFC 8265 rule ordering:
+        # https://mailarchive.ietf.org/arch/msg/precis/t-ydayruadVA_3KKCuE7tK9F1mU/
         return self.base.enforce(temp, self.name)
 
     def apply_five_rules(self, value):
-        """Apply the five rules specified by RFC 8264 in order.
+        """Apply the first five rules specified by RFC 8264 (section 7).
+
+        Subclasses should override the implementation of each rule as needed.
 
         Args:
             value (str): Value to enforce.
