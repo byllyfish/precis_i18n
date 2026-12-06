@@ -105,16 +105,7 @@ case-insensitive comparison.
 -   NicknameCasePreserved
 -   NicknameCaseMapped
 
-The `CaseMapped` profiles use Unicode `ToLower` per the latest RFC.
-Previous versions of this package used Unicode Default Case Folding.
-There are CaseMapped variants for different case transformations. These
-four profile names are **deprecated**. Support for them will be removed
-in future versions:
-
--   UsernameCaseMapped:ToLower
--   UsernameCaseMapped:CaseFold
--   NicknameCaseMapped:ToLower
--   NicknameCaseMapped:CaseFold
+The `CaseMapped` profiles use Unicode `ToLower` per RFC 8264.
 
 The PRECIS base string classes are also available as codecs:
 

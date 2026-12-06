@@ -2,6 +2,11 @@
 
 ## NEXT
 
+-   Remove deprecated profile names that use "CaseFold" and "ToLower":
+    - UsernameCaseMapped:ToLower
+    - UsernameCaseMapped:CaseFold
+    - NicknameCaseMapped:ToLower
+    - NicknameCaseMapped:CaseFold
 -   Internally adjust the `width_map` of U+FFE3 to U+00AF for correctness.
     This has no external effect; the error is still `DISALLOWED/has_compat`
     for Username profiles. (Issue #53)
