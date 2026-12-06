@@ -154,9 +154,11 @@ class Profile:
         return value
 
     def idempotence_check(self, value):
-        """Check that profile result is idempotent.
+        """Check that profile result is idempotent when profile is applied more
+        than once, per RFC 8264 (section 7).
 
-        Profiles that are not idempotent should override this method.
+        Reject the input string if the output string does not stabilize after
+        reapplying the rules three (3) additional times.
 
         Args:
             value (str): Value to enforce.
@@ -164,10 +166,13 @@ class Profile:
         Returns:
             str: Enforced value.
         """
-        new_value = self.apply_five_rules(value)
-        if new_value != value:
-            raise_error(self.name, value, -1, "not_idempotent")
-        return value
+        original_value = value
+        for _ in range(3):
+            new_value = self.apply_five_rules(value)
+            if new_value == value:
+                return value
+            value = new_value
+        raise_error(self.name, original_value, -1, "not_idempotent")
 
 
 class Username(Profile):
@@ -311,13 +316,6 @@ class Nickname(Profile):
     def normalization_rule(self, value):
         # Override
         return self.base.ucd.normalize("NFKC", value)
-
-    def idempotence_check(self, value):
-        # Override
-        # Nickname profile is not idempotent due to ordering of additional
-        # and case mapping rules, so we apply them again.
-        value = self.apply_five_rules(value)
-        return super().idempotence_check(value)
 
 
 def _casefold(s):
