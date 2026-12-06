@@ -19,9 +19,6 @@ _PROFILES = {
     "usernamecasemapped": _factory(
         _profile.Username, name="UsernameCaseMapped", casemap="lower"
     ),
-    "usernamecasemapped_casefold": _factory(
-        _profile.Username, name="UsernameCaseMapped:CaseFold", casemap="fold"
-    ),
     "usernamecasemapped_tolower": _factory(
         _profile.Username, name="UsernameCaseMapped:ToLower", casemap="lower"
     ),
@@ -29,9 +26,6 @@ _PROFILES = {
     "nicknamecasepreserved": _factory(_profile.Nickname, name="NicknameCasePreserved"),
     "nicknamecasemapped": _factory(
         _profile.Nickname, name="NicknameCaseMapped", casemap="lower"
-    ),
-    "nicknamecasemapped_casefold": _factory(
-        _profile.Nickname, name="NicknameCaseMapped:CaseFold", casemap="fold"
     ),
     "nicknamecasemapped_tolower": _factory(
         _profile.Nickname, name="NicknameCaseMapped:ToLower", casemap="lower"
@@ -49,12 +43,10 @@ def get_profile(name, *, unicodedata=None):
         "FreeFormClass"
         "UsernameCasePreserved"
         "UsernameCaseMapped"
-        "UsernameCaseMapped:CaseFold"
         "UsernameCaseMapped:ToLower"
         "OpaqueString"
         "NicknameCasePreserved"
         "NicknameCaseMapped"
-        "NicknameCaseMapped:CaseFold"
         "NicknameCaseMapped:ToLower"
         "Nickname" (alias for "NicknameCaseMapped")
 

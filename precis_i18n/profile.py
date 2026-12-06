@@ -16,17 +16,15 @@ class Profile:
     Args:
         base (BaseClass): Base string class.
         name (str): Name of profile.
-        casemap (Optional[str]): Case mapping function: 'fold' or 'lower'.
+        casemap (Optional[str]): Case mapping function: 'lower'.
     """
 
     def __init__(self, base, name, casemap=None):
         self._base = base
         self._name = name
-        # casemap can be either None, 'fold', or 'lower'.
+        # casemap can be either None or 'lower'.
         if casemap is None:
             self._casemap = None
-        elif casemap == "fold":
-            self._casemap = _casefold
         elif casemap == "lower":
             self._casemap = _caselower
         else:
@@ -207,7 +205,7 @@ class Username(Profile):
     Args:
         ucd (UnicodeData): Unicode character database.
         name (str): Name of profile.
-        casemap (Optional[str]): Case mapping function: 'fold' or 'lower'.
+        casemap (Optional[str]): Case mapping function: 'lower'.
     """
 
     def __init__(self, ucd, name, casemap=None):
@@ -302,7 +300,7 @@ class Nickname(Profile):
     Args:
         ucd (UnicodeData): Unicode character database.
         name (str): Name of profile.
-        casemap (Optional[str]): Case mapping function: 'fold' or 'lower'.
+        casemap (Optional[str]): Case mapping function: 'lower'.
     """
 
     def __init__(self, ucd, name, casemap=None):
@@ -316,10 +314,6 @@ class Nickname(Profile):
     def normalization_rule(self, value):
         # Override
         return self.base.ucd.normalize("NFKC", value)
-
-
-def _casefold(s):
-    return s.casefold()
 
 
 def _caselower(s):

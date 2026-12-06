@@ -22,8 +22,6 @@ PROFILES = [
     "NicknameCaseMapped:ToLower",
     "FreeFormClass",
     "IdentifierClass",
-    "UsernameCaseMapped:CaseFold",
-    "NicknameCaseMapped:CaseFold",
 ]
 
 _ANY_PROFILE = re.compile(r".")
