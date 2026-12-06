@@ -2,7 +2,7 @@ import unicodedata
 
 from precis_i18n import get_profile
 
-profile = get_profile("nicknamecasemapped:ToLower")
+profile = get_profile("nicknamecasemapped")
 
 
 def _escape(s):
