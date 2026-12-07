@@ -17,13 +17,9 @@ PROFILES = [
     "UsernameCaseMapped",
     "OpaqueString",
     "NicknameCaseMapped",
-    "UsernameCaseMapped:ToLower",
     "NicknameCasePreserved",
-    "NicknameCaseMapped:ToLower",
     "FreeFormClass",
     "IdentifierClass",
-    "UsernameCaseMapped:CaseFold",
-    "NicknameCaseMapped:CaseFold",
 ]
 
 _ANY_PROFILE = re.compile(r".")
@@ -31,9 +27,7 @@ _ANY_PROFILE = re.compile(r".")
 EXCEPTIONS = {
     # ToLower difference before Unicode 8.0. The lower case characters weren't
     # added until Unicode 8.0.
-    "\u13da\u13a2\u13b5\u13ac\u13a2\u13ac\u13d2": [
-        (re.compile(r".+CaseMapped(:ToLower)?$"), 8.0)
-    ],
+    "\u13da\u13a2\u13b5\u13ac\u13a2\u13ac\u13d2": [(re.compile(r".+CaseMapped$"), 8.0)],
     # U+1AB6 was introduced in 7.0.
     "\u05d0\u1ab6\u05d1": [(_ANY_PROFILE, 7.0)],
     # U+0111C9 changed to PVALID in 11.0. It was introduced in 8.0.

@@ -15,7 +15,7 @@ def _idempotent_ignoring_space(profile, value):
 
 
 results = Counter()
-profile = precis.get_profile("NicknameCaseMapped:ToLower")
+profile = precis.get_profile("NicknameCaseMapped")
 
 for cp in range(0x0110000):
     char = chr(cp)
