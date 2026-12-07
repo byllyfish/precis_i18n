@@ -112,6 +112,24 @@ The PRECIS base string classes are also available as codecs:
 -   IdentifierClass
 -   FreeFormClass
 
+## Requirements for Stable Operation
+
+This implementation of PRECIS does computation using the current Python runtime
+along with embedded tables derived from the most recent Unicode version. There are three
+Unicode versions you need to be aware of:
+
+1. The version of Unicode your Python runtime is using.
+2. The version of Unicode the `precis_i18n` tables are using (current version uses 18.0).
+3. The version of Unicode that `unicodedata2` is using, if applicable.
+
+These versions must satisfy the following requirements, or you may get incorrect results.
+
+1. The `precis_i8n` Unicode version must be >= the Python runtime Unicode version.
+2. The Python runtime Unicode version must be >= the `unicodedata2` Unicode version, if you are using `unicodedata2`.
+
+The `precis_i18n` module will emit a "Version mismatch" warning if these requirements are not
+satisfied.
+
 ## Userparts and Space Delimited Usernames
 
 The Username profiles in this implementation do not allow spaces. The
