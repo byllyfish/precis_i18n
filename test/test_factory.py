@@ -175,7 +175,7 @@ class TestUsernameVersionMismatch(unittest.TestCase):
 
         # The U+1DF7A/U+1DF7B codepoints were added in Unicode 18.0.
         username = get_profile("UsernameCaseMapped", unicodedata=unicodedata2)
-        if self.UC_VERSION >= UNIDATA2_VERSION:
+        if self.UC_VERSION >= 18.0:
             expected = "\U0001df7b"
         else:
             expected = "\U0001df7a"  # incorrect result!
@@ -187,7 +187,7 @@ class TestUsernameVersionMismatch(unittest.TestCase):
 
         # The U+A7CE/U+A7CF codepoints were added in Unicode 17.0.
         username = get_profile("UsernameCaseMapped", unicodedata=unicodedata2)
-        if self.UC_VERSION >= UNIDATA2_VERSION:
+        if self.UC_VERSION >= 17.0:
             expected = "\ua7cf"
         else:
             expected = "\ua7ce"  # incorrect result!
@@ -199,7 +199,7 @@ class TestUsernameVersionMismatch(unittest.TestCase):
 
         # The U+A7CC/U+A7CD codepoints were added in Unicode 16.0.
         username = get_profile("UsernameCaseMapped", unicodedata=unicodedata2)
-        if self.UC_VERSION >= UNIDATA2_VERSION:
+        if self.UC_VERSION >= 16.0:
             expected = "\ua7cd"
         else:
             expected = "\ua7cc"  # incorrect result!
