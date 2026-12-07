@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+import warnings
 
 from precis_i18n.codepointset import CodepointSet
 
@@ -30,6 +31,7 @@ class UnicodeData:
     def __init__(self, ucd=None):
         self._ucd = ucd or unicodedata
         self._version = _version_to_float(self._ucd.unidata_version)
+        self._validate_unicodedata()
 
     @property
     def version(self):
@@ -148,6 +150,39 @@ class UnicodeData:
             return "T"
         return None
 
+    def _validate_unicodedata(self):
+        "Warn if the Unicode platform is unstable due to version mismatch issues."
+
+        # Check if Unicode version is newer than the supplementary tables
+        # included in this module. This is unstable because the supplementary
+        # tables may be missing required updates from the newer Unicode.
+        if self.version > _UNICODE_TABLES_VERSION:
+            msg = (
+                "Version mismatch: Unicode version %g is newer than version %g "
+                "of the supplementary tables included with the precis_i18n "
+                "module. Upgrade the precis_i18n module."
+                % (self.version, _UNICODE_TABLES_VERSION)
+            )
+            warnings.warn(msg, stacklevel=3)
+
+        # If unicodedata2 is being used, check if the unicodedata2 version is
+        # newer than the built-in unicodedata version. This is unstable because
+        # the `tolower` behavior may be incomplete with respect to the
+        # unicodedata2 version.
+        if self._ucd is not unicodedata:
+            tolower_version = _version_to_float(unicodedata.unidata_version)
+            if self.version > tolower_version:
+                msg = (
+                    "Version mismatch: `unicodedata2` version %g is relying on "
+                    "older version %g of `tolower` that is built into Python. "
+                    "Use `unicodedata2` version %g or earlier for stability."
+                    % (self.version, tolower_version, tolower_version)
+                )
+                warnings.warn(msg, stacklevel=3)
+
+
+# Unicode version that included, supplementary tables are based on.
+_UNICODE_TABLES_VERSION = 18.0
 
 # https://www.unicode.org/Public/UNIDATA/DerivedCoreProperties.txt
 # Derived Property: Default_Ignorable_Code_Point
