@@ -10,6 +10,8 @@
 -   Internally adjust the `width_map` of U+FFE3 to U+00AF for correctness.
     This has no external effect; the error is still `DISALLOWED/has_compat`
     for Username profiles. (Issue #53)
+-   Add "Requirements for Stable Operation" section to the readme. The `UnicodeData`
+    class issues a warning if it detects that the requirements are not met.
 -   Update internal tables for Unicode 18.0.
 
 ## 1.1.2

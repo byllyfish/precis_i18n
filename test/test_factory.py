@@ -1,8 +1,17 @@
+import unicodedata
 import unittest
 
 import precis_i18n
 from precis_i18n import get_profile
-from precis_i18n.unicode import UnicodeData
+from precis_i18n.unicode import UnicodeData, _version_to_float
+
+try:
+    import unicodedata2
+
+    UNIDATA2_VERSION = _version_to_float(unicodedata2.unidata_version)
+except ImportError:
+    unicodedata2 = None
+    UNIDATA2_VERSION = 0.0
 
 
 class TestGetProfile(unittest.TestCase):
@@ -11,8 +20,6 @@ class TestGetProfile(unittest.TestCase):
             get_profile("_does_not_exist_")
 
     def test_unicodedata_arg(self):
-        import unicodedata
-
         profile = get_profile("UsernameCasePreserved", unicodedata=unicodedata)
         self.assertEqual(profile.enforce("E\u0301\u0301\u0301"), "\u00c9\u0301\u0301")
 
@@ -154,3 +161,46 @@ class TestUsername(unittest.TestCase):
     def test_constructor_fail(self):
         with self.assertRaises(ValueError):
             precis_i18n.profile.Username(UnicodeData(), "name", "unsupported-arg")
+
+
+class TestUsernameVersionMismatch(unittest.TestCase):
+    "Test for expected failures caused by version mismatched Unicode versions."
+
+    # Built-in Unicode version.
+    UC_VERSION = _version_to_float(unicodedata.unidata_version)
+
+    @unittest.skipIf(UNIDATA2_VERSION < 18.0, "unicodedata2 < 18.0 or missing")
+    def test_unicode_version_18(self):
+        "Test for expected failures with Unicode 18.0"
+
+        # The U+1DF7A/U+1DF7B codepoints were added in Unicode 18.0.
+        username = get_profile("UsernameCaseMapped", unicodedata=unicodedata2)
+        if self.UC_VERSION >= 18.0:
+            expected = "\U0001df7b"
+        else:
+            expected = "\U0001df7a"  # incorrect result!
+        self.assertEqual(username.enforce("\U0001df7a"), expected)
+
+    @unittest.skipIf(UNIDATA2_VERSION < 17.0, "unicodedata2 < 17.0 or missing")
+    def test_unicode_version_17(self):
+        "Test for expected failures with Unicode 17.0"
+
+        # The U+A7CE/U+A7CF codepoints were added in Unicode 17.0.
+        username = get_profile("UsernameCaseMapped", unicodedata=unicodedata2)
+        if self.UC_VERSION >= 17.0:
+            expected = "\ua7cf"
+        else:
+            expected = "\ua7ce"  # incorrect result!
+        self.assertEqual(username.enforce("\ua7ce"), expected)
+
+    @unittest.skipIf(UNIDATA2_VERSION < 16.0, "unicodedata2 < 16.0 or missing")
+    def test_unicode_version_16(self):
+        "Test for expected failures with Unicode 16.0"
+
+        # The U+A7CC/U+A7CD codepoints were added in Unicode 16.0.
+        username = get_profile("UsernameCaseMapped", unicodedata=unicodedata2)
+        if self.UC_VERSION >= 16.0:
+            expected = "\ua7cd"
+        else:
+            expected = "\ua7cc"  # incorrect result!
+        self.assertEqual(username.enforce("\ua7cc"), expected)
