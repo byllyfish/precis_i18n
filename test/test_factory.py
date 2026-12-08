@@ -3,6 +3,7 @@ import unittest
 
 import precis_i18n
 from precis_i18n import get_profile
+from precis_i18n.profile import Username
 from precis_i18n.unicode import UnicodeData, _version_to_float
 
 try:
@@ -155,12 +156,12 @@ class TestNicknameCaseMapped(unittest.TestCase):
 
 class TestUsername(unittest.TestCase):
     def test_constructor(self):
-        profile = precis_i18n.profile.Username(UnicodeData(), "name", "lower")
+        profile = Username(UnicodeData(), "name", "lower")
         self.assertEqual(profile.enforce("Fu\u00dfball"), "fu\u00dfball")
 
     def test_constructor_fail(self):
         with self.assertRaises(ValueError):
-            precis_i18n.profile.Username(UnicodeData(), "name", "unsupported-arg")
+            Username(UnicodeData(), "name", "unsupported-arg")
 
 
 class TestUsernameVersionMismatch(unittest.TestCase):
