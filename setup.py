@@ -26,6 +26,7 @@ with open(version_path, encoding="utf-8") as f:
 
 setup(
     name="precis_i18n",
+    python_requires=">=3.7",
     packages=["precis_i18n"],
     version=version,
     license="MIT",
@@ -44,7 +45,6 @@ setup(
     classifiers=[
         "Development Status :: 5 - Production/Stable",
         "Intended Audience :: Developers",
-        "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
         "Programming Language :: Python :: 3",
         "Programming Language :: Python :: 3.7",
@@ -55,6 +55,7 @@ setup(
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
         "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
         "Topic :: Software Development :: Internationalization",
     ],
     zip_safe=True,
