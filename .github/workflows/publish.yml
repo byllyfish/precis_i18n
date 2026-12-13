@@ -5,28 +5,49 @@ on:
     types:
       - published
 
+permissions:
+  contents: read
+
 jobs:
 
-  publish-package:
-    runs-on: ubuntu-latest
+  build-package:
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
-      - name: Set up python-3.13
-        uses: actions/setup-python@v6
+        uses: actions/checkout@v7
         with:
-          python-version: '3.13'
-      - name: Install dependencies
+          persist-credentials: false
+      - name: Set up python-3.15
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - name: Build packages
         run: |
           python3 -m pip install build
-      - name: Build package
-        run: |
           python3 -m build
+      - name: Upload packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: package_dists
+          path: dist/
+
+  publish-package:
+    runs-on: ubuntu-24.04
+    needs: build-package
+    environment: pypi
+    permissions:
+      # mandatory for trusted publishing
+      id-token: write
+
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v8
+        with:
+          name: package_dists
+          path: dist/
       - name: Publish package to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          user: __token__
-          password: ${{ secrets.PYPI_API_TOKEN }}
           verbose: true
           print-hash: true

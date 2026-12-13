@@ -1,8 +1,10 @@
 # Changelog
 
-## NEXT
+## 1.1.3
 
--   Remove deprecated profile names that use "CaseFold" and "ToLower":
+-   Update internal tables for Unicode 18.0.
+-   Remove deprecated profile names that explicitly reference "CaseFold"
+    and "ToLower":
     - UsernameCaseMapped:ToLower
     - UsernameCaseMapped:CaseFold
     - NicknameCaseMapped:ToLower
@@ -12,7 +14,18 @@
     for Username profiles. (Issue #53)
 -   Add "Requirements for Stable Operation" section to the readme. The `UnicodeData`
     class issues a warning if it detects that the requirements are not met.
--   Update internal tables for Unicode 18.0.
+-   Split the CI build script into two jobs: one for Python <= 3.9 and one for
+    Python >= 3.10. The earlier Python versions require ubuntu-22.04 in Github Actions.
+-   Fix a typing issue in `get_profile`. The `unicodedata` argument is supposed to be
+    a module, e.g. `unicodedata2`, not the `UnicodeData` class.
+-   Change the `idempotence_check` method to re-apply the rules up to 3 times.
+    This change aligns the code with the RFC, but it has no external effect
+    because the Nickname profile generally stabilizes after one extra pass.
+    The previous version of `idempotence_check` raised an exception if the
+    Username or OpaqueString profiles were not immediately idempotent; that
+    check has been removed and replaced with the general 3x re-application rule.
+-   Implement PyPI Trusted publishing.
+-   Update copyright year (2026).
 
 ## 1.1.2
 
