@@ -31,10 +31,7 @@ def context_rule_error(value, offset, ucd):
 
     # If context rule fails, return name of context rule (the name of the
     # function with 'rule_' prefix removed.)
-    result = rule.__name__
-    if result.startswith("rule_"):
-        result = result[5:]
-    return result
+    return rule.__name__.removeprefix("rule_")
 
 
 # These rules test a character at a given offset in the string.

@@ -7,7 +7,7 @@ profile = get_profile("UsernameCasePreserved")
 
 count = 0
 ascii = 0
-for cp in range(0, 0x110000):
+for cp in range(0x110000):
     _, reason = derived_property(cp, UCD)
     if reason == "has_compat":
         try:

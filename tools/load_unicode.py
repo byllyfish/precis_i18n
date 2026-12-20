@@ -12,7 +12,7 @@ import re
 import sqlite3
 
 
-class UnicodeDatabase(object):
+class UnicodeDatabase:
     property_regex = re.compile(r"^([0-9A-F]+)(?:\.\.([0-9A-F]+))?\s*;\s*(\S+)\s*[#;]")
 
     def __init__(self, filename):
@@ -83,7 +83,7 @@ class UnicodeDatabase(object):
         cur = self._conn.cursor()
         for cp in range(0xFDD0, 0xFDEF + 1):
             self._insert(cur, cp, "<noncharacter>", "Cn", 0, "", "")
-        for n in range(0, 17):
+        for n in range(17):
             cp1 = (n << 16) | 0xFFFE
             cp2 = (n << 16) | 0xFFFF
             self._insert(cur, cp1, "<noncharacter>", "Cn", 0, "", "")

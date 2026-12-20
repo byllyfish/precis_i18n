@@ -1,7 +1,6 @@
 import unicodedata
 import unittest
 
-import precis_i18n
 from precis_i18n import get_profile
 from precis_i18n.profile import Username
 from precis_i18n.unicode import UnicodeData, _version_to_float
@@ -52,7 +51,7 @@ class TestUsernameCasePreserved(unittest.TestCase):
         # IdentifierClass.
         profile = get_profile("UsernameCasePreserved")
         allowed = []
-        for cp in range(0, 10000):
+        for cp in range(10000):
             try:
                 profile.enforce(chr(cp))
                 try:
