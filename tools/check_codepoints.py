@@ -53,8 +53,8 @@ def main():
     for url in DATAFILE_URLS:
         parse_unicode_datafile(url, props)
 
-    for prop in props:
-        props[prop] = "\n".join(props[prop])
+    for prop, value in props.items():
+        props[prop] = "\n".join(value)
 
     compare_codepoints("_DEFAULT_IGNORABLE", props["Default_Ignorable_Code_Point"])
     compare_codepoints("_JOINTYPE_DUAL_JOINING", props["Join_Type=D"])

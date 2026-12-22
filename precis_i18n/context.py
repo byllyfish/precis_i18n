@@ -60,9 +60,7 @@ def rule_zero_width_nonjoiner(value, offset, ucd):
     assert value[offset] == "\u200c"
     if ucd.combining_virama(_before(value, offset)):
         return True
-    if ucd.valid_jointype(value, offset):
-        return True
-    return False
+    return ucd.valid_jointype(value, offset)
 
 
 def rule_zero_width_joiner(value, offset, ucd):

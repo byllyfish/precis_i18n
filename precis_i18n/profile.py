@@ -218,9 +218,8 @@ class Username(Profile):
     def directionality_rule(self, value):
         # Override
         # Only apply the "bidi rule" if the string contains RTL characters.
-        if has_rtl(value, self.base.ucd):
-            if not bidi_rule(value, self.base.ucd):
-                raise_error(self.name, value, -1, "bidi_rule")
+        if has_rtl(value, self.base.ucd) and not bidi_rule(value, self.base.ucd):
+            raise_error(self.name, value, -1, "bidi_rule")
         return value
 
 
