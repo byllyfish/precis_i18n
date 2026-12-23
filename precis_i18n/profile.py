@@ -62,7 +62,7 @@ class Profile:
         if isinstance(value, bytes):
             value = value.decode("utf-8")
         elif not isinstance(value, str):
-            raise ValueError("not a string")
+            raise ValueError("not a string")  # noqa: TRY004
         temp = self.apply_five_rules(value)
         temp = self.idempotence_check(temp)
         # Make sure the resulting value is not empty.
