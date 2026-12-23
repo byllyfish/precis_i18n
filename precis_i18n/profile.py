@@ -62,7 +62,7 @@ class Profile:
         if isinstance(value, bytes):
             value = value.decode("utf-8")
         elif not isinstance(value, str):
-            raise ValueError("not a string")
+            raise ValueError("not a string")  # noqa: TRY004
         temp = self.apply_five_rules(value)
         temp = self.idempotence_check(temp)
         # Make sure the resulting value is not empty.
@@ -218,9 +218,8 @@ class Username(Profile):
     def directionality_rule(self, value):
         # Override
         # Only apply the "bidi rule" if the string contains RTL characters.
-        if has_rtl(value, self.base.ucd):
-            if not bidi_rule(value, self.base.ucd):
-                raise_error(self.name, value, -1, "bidi_rule")
+        if has_rtl(value, self.base.ucd) and not bidi_rule(value, self.base.ucd):
+            raise_error(self.name, value, -1, "bidi_rule")
         return value
 
 

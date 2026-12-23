@@ -15,7 +15,7 @@ def make(ch):
     return "%s%s" % (ch, unicodedata.normalize("NFD", ch))
 
 
-for i in range(0, 0x010FFFF):
+for i in range(0x010FFFF):
     s = make(chr(i))
     if case(nfc(s)) != nfc(case(s)):
         print(s.encode("unicode-escape"))

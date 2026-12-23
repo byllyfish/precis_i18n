@@ -1,4 +1,4 @@
-from typing import NoReturn, Optional, Tuple
+from typing import NoReturn
 
 from precis_i18n.unicode import UnicodeData
 
@@ -7,12 +7,12 @@ class BaseClass:
     name: str
 
     def __init__(self, ucd: UnicodeData, name: str = ...) -> None: ...
-    def enforce(self, value: str, codec_name: Optional[str] = ...) -> str: ...
+    def enforce(self, value: str, codec_name: str | None = ...) -> str: ...
 
 class IdentifierClass(BaseClass):
-    _allowed: Tuple[str]
+    _allowed: tuple[str]
 
 class FreeFormClass(BaseClass):
-    _allowed: Tuple[str, str]
+    _allowed: tuple[str, str]
 
 def raise_error(encoding: str, value: str, offset: int, error: str) -> NoReturn: ...

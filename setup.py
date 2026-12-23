@@ -26,7 +26,7 @@ with open(version_path, encoding="utf-8") as f:
 
 setup(
     name="precis_i18n",
-    python_requires=">=3.7",
+    python_requires=">=3.10",
     packages=["precis_i18n"],
     version=version,
     license="MIT",

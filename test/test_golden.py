@@ -2,7 +2,7 @@ import json
 import os
 import unittest
 
-import precis_i18n.codec  # noqa: F401
+import precis_i18n.codec
 
 HERE = os.path.abspath(os.path.dirname(__file__))
 GOLDEN_JSON = os.path.join(HERE, "golden.json")

@@ -12,7 +12,7 @@ import re
 import sqlite3
 
 
-class UnicodeDatabase(object):
+class UnicodeDatabase:
     property_regex = re.compile(r"^([0-9A-F]+)(?:\.\.([0-9A-F]+))?\s*;\s*(\S+)\s*[#;]")
 
     def __init__(self, filename):
@@ -65,25 +65,27 @@ class UnicodeDatabase(object):
     def parse_unicodedata(self, filename):
         """Load data from UnicodeData.txt file."""
         cur = self._conn.cursor()
-        for line in open(filename):
-            cols = line.split(";")
-            cp = int(cols[0], 16)
-            name = cols[1]
-            if name.endswith(", First>"):
-                first = cp
-            elif name.endswith(", Last>"):
-                name = name[:-7] + " %4.4x-%4.4x>" % (first, cp)
-                for n in range(first, cp + 1):
-                    self._insert(cur, n, name, cols[2], cols[3], cols[4], cols[5])
-            else:
-                self._insert(cur, cp, name, cols[2], cols[3], cols[4], cols[5])
+        with open(filename) as text_file:
+            first = 0
+            for line in text_file:
+                cols = line.split(";")
+                cp = int(cols[0], 16)
+                name = cols[1]
+                if name.endswith(", First>"):
+                    first = cp
+                elif name.endswith(", Last>"):
+                    name = name[:-7] + " %4.4x-%4.4x>" % (first, cp)
+                    for n in range(first, cp + 1):
+                        self._insert(cur, n, name, cols[2], cols[3], cols[4], cols[5])
+                else:
+                    self._insert(cur, cp, name, cols[2], cols[3], cols[4], cols[5])
 
     def add_non_characters(self):
         """Add entries for non-characters."""
         cur = self._conn.cursor()
         for cp in range(0xFDD0, 0xFDEF + 1):
             self._insert(cur, cp, "<noncharacter>", "Cn", 0, "", "")
-        for n in range(0, 17):
+        for n in range(17):
             cp1 = (n << 16) | 0xFFFE
             cp2 = (n << 16) | 0xFFFF
             self._insert(cur, cp1, "<noncharacter>", "Cn", 0, "", "")
@@ -106,29 +108,31 @@ class UnicodeDatabase(object):
     def parse_properties(self, filename, column):
         """Load data from a Unicode property file."""
         cur = self._conn.cursor()
-        for line in open(filename):
-            line = line[:-1]
-            if not line or line[0] == "#":
-                continue
-            m = self.property_regex.match(line)
-            if not m:
-                raise ValueError("Parse failed: %s" % line)
-            self._set_column(cur, column, m.group(1), m.group(2), m.group(3))
+        with open(filename) as text_file:
+            for line in text_file:
+                line = line[:-1]
+                if not line or line[0] == "#":
+                    continue
+                m = self.property_regex.match(line)
+                if not m:
+                    raise ValueError("Parse failed: %s" % line)
+                self._set_column(cur, column, m.group(1), m.group(2), m.group(3))
 
     def parse_property_present(self, filename, column, value):
         """Load data from a Unicode property file. Set `column` to 1 if we
         find `value`.
         """
         cur = self._conn.cursor()
-        for line in open(filename):
-            line = line[:-1]
-            if not line or line[0] == "#":
-                continue
-            m = self.property_regex.match(line)
-            if not m:
-                raise ValueError("Parse failed: %s" % line)
-            if m.group(3) == value:
-                self._set_column(cur, column, m.group(1), m.group(2), 1)
+        with open(filename) as text_file:
+            for line in text_file:
+                line = line[:-1]
+                if not line or line[0] == "#":
+                    continue
+                m = self.property_regex.match(line)
+                if not m:
+                    raise ValueError("Parse failed: %s" % line)
+                if m.group(3) == value:
+                    self._set_column(cur, column, m.group(1), m.group(2), 1)
 
     def _insert(self, cur, cp, name, category, combining, bidi, decomp):
         """Insert a codepoint into table."""
