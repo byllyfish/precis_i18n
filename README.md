@@ -227,3 +227,12 @@ internal tables and pass unit tests:
 -   Check for changes to internal tables used for context rules by
     running `PYTHONPATH=. python tools/check_codepoints.py`. Update the
     corresponding tables in precis_i18n/unicode.py if necessary.
+
+### Unicode metadata
+
+Profiles and string classes expose their `name` and read-only
+`unicode_version` and `unicode_source` properties. The Unicode source is
+`"python"` for the runtime database, `"unicodedata2"` for that module,
+and `"custom"` for another provider. The version describes the Unicode
+database used by the adapter. See the version-mismatch notes above for
+when Python’s lowercase rules and the database can differ.
