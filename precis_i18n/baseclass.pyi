@@ -1,12 +1,12 @@
 from typing import NoReturn
 
-from precis_i18n.unicode import UnicodeData
+from precis_i18n.unicode import AbstractUnicodeData
 
 class BaseClass:
-    ucd: UnicodeData
+    ucd: AbstractUnicodeData
     name: str
 
-    def __init__(self, ucd: UnicodeData, name: str = ...) -> None: ...
+    def __init__(self, ucd: AbstractUnicodeData, name: str = ...) -> None: ...
     @property
     def unicode_version(self) -> str: ...
     @property

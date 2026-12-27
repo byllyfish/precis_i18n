@@ -29,7 +29,7 @@ _PROFILES = {
 }
 
 
-def get_profile(name, *, unicodedata=None):
+def get_profile(name, *, unicodedata=None, unicode_version=None):
     """Return the desired PRECIS profile object.
 
     Choose name from:
@@ -47,10 +47,13 @@ def get_profile(name, *, unicodedata=None):
     To use an alternative Unicode implementation, pass a module or object that
     implements the unicodedata interface via the unicodedata keyword argument.
     The default is to use the unicodedata module built into the Python runtime.
+    Set unicode_version to "17.0.0" or "18.0.0" to use the bundled tables.
+    The two selection arguments are mutually exclusive.
 
     Args:
         name (str): name of a PRECIS profile
         unicodedata (module|object): Alternative unicodedata interface
+        unicode_version (str|None): Bundled Unicode data version
 
     Returns:
         AbstractProfile: PRECIS profile object.
@@ -59,4 +62,4 @@ def get_profile(name, *, unicodedata=None):
         KeyError: Profile not found.
     """
     profile = name.lower().replace(":", "_")
-    return _PROFILES[profile](_unicode.UnicodeData(unicodedata))
+    return _PROFILES[profile](_unicode.UnicodeData(unicodedata, unicode_version=unicode_version))

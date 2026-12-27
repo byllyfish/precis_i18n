@@ -3,7 +3,10 @@
 import re
 import unicodedata
 import warnings
+from threading import Lock
 
+from precis_i18n._unicode_adapter import AbstractUnicodeData as AbstractUnicodeData
+from precis_i18n._unicode_versioned import UnicodeDataVersioned as UnicodeDataVersioned
 from precis_i18n.codepointset import CodepointSet
 
 # pylint: disable=no-self-use
@@ -16,7 +19,23 @@ def _version_to_float(version):
     return float(m.group(1))
 
 
-class UnicodeData:
+_VERSIONED = {}
+_VERSIONED_LOCK = Lock()
+
+
+def UnicodeData(ucd=None, *, unicode_version=None):
+    """Select native or alternate Unicode data, or one bundled version."""
+    if unicode_version is None:
+        return UnicodeDataLegacy(ucd)
+    if ucd is not None:
+        raise ValueError('Select either alternate Unicode data or a bundled Unicode version')
+    with _VERSIONED_LOCK:
+        if unicode_version not in _VERSIONED:
+            _VERSIONED[unicode_version] = UnicodeDataVersioned(unicode_version)
+        return _VERSIONED[unicode_version]
+
+
+class UnicodeDataLegacy(AbstractUnicodeData):
     """Adapter for Python's built-in unicodedata module.
 
     This class extends the unicodedata module for use in PRECIS profiles.
@@ -65,6 +84,9 @@ class UnicodeData:
     def normalize(self, form, value):
         return self._ucd.normalize(form, value)
 
+    def lower(self, value):
+        return value.lower()
+
     def width_map(self, value):
         """Map half-width and full-width chars to their compat equivs.
 
@@ -110,13 +132,6 @@ class UnicodeData:
         assert norm
         return norm != char
 
-    def control(self, cp):
-        return (0x00 <= cp <= 0x1F) or (0x7F <= cp <= 0x9F)
-
-    def noncharacter(self, cp):
-        last = cp & 0x0000FFFF
-        return (0xFFFE <= last <= 0xFFFF) or (0xFDD0 <= cp <= 0xFDEF)
-
     def old_hangul_jamo(self, cp):
         return cp in _OLD_HANGUL_JAMO
 
@@ -128,30 +143,6 @@ class UnicodeData:
 
     def hiragana_katakana_han_script(self, cp):
         return cp in _HIRAGANA_KATAKANA_HAN
-
-    def combining_virama(self, cp):
-        return self.combining(chr(cp)) == 9
-
-    def arabic_indic(self, cp):
-        return 0x0660 <= cp <= 0x0669
-
-    def extended_arabic_indic(self, cp):
-        return 0x06F0 <= cp <= 0x06F9
-
-    def valid_jointype(self, value, offset):
-        assert 0x200C <= ord(value[offset]) <= 0x200D
-        return self._scan_join(reversed(value[:offset]), "L") and self._scan_join(
-            value[offset + 1 :], "R"
-        )
-
-    def _scan_join(self, iterable, term):
-        for char in iterable:
-            join_type = self._join_type(ord(char))
-            if join_type in (term, "D"):
-                return True
-            if join_type != "T":
-                return False
-        return False
 
     def _join_type(self, cp):
         if cp in _JOINTYPE_DUAL_JOINING:

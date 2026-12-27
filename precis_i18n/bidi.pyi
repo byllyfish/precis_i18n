@@ -1,4 +1,4 @@
-from precis_i18n.unicode import UnicodeData
+from precis_i18n.unicode import AbstractUnicodeData
 
 _LTR_FIRST: set[str]
 _LTR_ALLOWED: set[str]
@@ -10,5 +10,5 @@ _RTL_LAST: set[str]
 _RTL_EXCL: set[str]
 _RTL_ANY: set[str]
 
-def bidi_rule(value: str, ucd: UnicodeData) -> bool: ...
-def has_rtl(value: str, ucd: UnicodeData) -> bool: ...
+def bidi_rule(value: str, ucd: AbstractUnicodeData) -> bool: ...
+def has_rtl(value: str, ucd: AbstractUnicodeData) -> bool: ...
