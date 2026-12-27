@@ -227,3 +227,16 @@ internal tables and pass unit tests:
 -   Check for changes to internal tables used for context rules by
     running `PYTHONPATH=. python tools/check_codepoints.py`. Update the
     corresponding tables in precis_i18n/unicode.py if necessary.
+
+### Reproduce the preparation benchmark
+
+Use the same Python executable and machine for both source checkouts.
+The runner validates exact outputs and rejection diagnostics before timing,
+then uses six balanced pairs of fresh processes. The JSON report includes
+per-workload P50, P95, P99 and paired uncertainty. Use `--check` to run
+only the fixture and runtime checks.
+
+```sh
+python tools/benchmark_precis.py --upstream /path/to/upstream \
+    --candidate /path/to/candidate --output benchmark.json
+```
