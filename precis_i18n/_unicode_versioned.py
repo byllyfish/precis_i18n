@@ -5,6 +5,7 @@ from bisect import bisect_right
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from importlib.resources import files
+from threading import Lock
 from types import MappingProxyType
 from typing import Generic, TypeVar
 
@@ -161,3 +162,15 @@ class UnicodeDataVersioned(AbstractUnicodeData):
 
     def _join_type(self, cp: int) -> str | None:
         return self._tables.joining.get(cp)
+
+
+_CACHE: dict[str, UnicodeDataVersioned] = {}
+_CACHE_LOCK = Lock()
+
+
+def get_versioned_data(version: str) -> UnicodeDataVersioned:
+    """Reuse the immutable tables for an explicitly selected version."""
+    with _CACHE_LOCK:
+        if version not in _CACHE:
+            _CACHE[version] = UnicodeDataVersioned(version)
+        return _CACHE[version]

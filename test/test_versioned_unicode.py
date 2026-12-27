@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 import unicodedata
@@ -8,6 +10,15 @@ from precis_i18n import unicode as database
 
 
 class TestVersionedUnicode(unittest.TestCase):
+    def test_native_profiles_do_not_load_the_bundled_adapter(self):
+        subprocess.run(
+            [sys.executable, '-c',
+             'import sys; from precis_i18n import get_profile; '
+             'get_profile("UsernameCaseMapped").enforce("Example"); '
+             'assert "precis_i18n._unicode_versioned" not in sys.modules'],
+            check=True,
+        )
+
     def test_factory_and_cache(self):
         legacy = database.UnicodeData()
         self.assertIsInstance(legacy, database.UnicodeDataLegacy)

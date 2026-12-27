@@ -3,10 +3,8 @@
 import re
 import unicodedata
 import warnings
-from threading import Lock
 
 from precis_i18n._unicode_adapter import AbstractUnicodeData as AbstractUnicodeData
-from precis_i18n._unicode_versioned import UnicodeDataVersioned as UnicodeDataVersioned
 from precis_i18n.codepointset import CodepointSet
 
 # pylint: disable=no-self-use
@@ -19,8 +17,12 @@ def _version_to_float(version):
     return float(m.group(1))
 
 
-_VERSIONED = {}
-_VERSIONED_LOCK = Lock()
+def __getattr__(name):
+    if name == "UnicodeDataVersioned":
+        from precis_i18n._unicode_versioned import UnicodeDataVersioned
+
+        return UnicodeDataVersioned
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def UnicodeData(ucd=None, *, unicode_version=None):
@@ -29,10 +31,9 @@ def UnicodeData(ucd=None, *, unicode_version=None):
         return UnicodeDataLegacy(ucd)
     if ucd is not None:
         raise ValueError('Select either alternate Unicode data or a bundled Unicode version')
-    with _VERSIONED_LOCK:
-        if unicode_version not in _VERSIONED:
-            _VERSIONED[unicode_version] = UnicodeDataVersioned(unicode_version)
-        return _VERSIONED[unicode_version]
+    from precis_i18n._unicode_versioned import get_versioned_data
+
+    return get_versioned_data(unicode_version)
 
 
 class UnicodeDataLegacy(AbstractUnicodeData):
