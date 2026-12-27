@@ -56,7 +56,7 @@ def installed(session):
 @nox.session(python='3.13')
 def checks(session):
     """Run README examples, syntax checks and the public type checks."""
-    session.install('flake8==7.3.0', 'mypy==1.20.2')
+    session.install('flake8==7.3.0', 'mypy==1.20.2', 'unicodedata2==15.1.0')
     session.chdir(str(ROOT))
     session.run('python', '-m', 'doctest', 'README.md')
     session.run('flake8', 'precis_i18n', 'test', 'tools', 'noxfile.py', '--select=E9,F63,F7,F82')

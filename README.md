@@ -63,10 +63,11 @@ b'Kevin'
 b'kevin'
 >>> '\uFF2Bevin'.encode('OpaqueString')
 b'\xef\xbc\xabevin'
->>> '\U0001F17Aevin'.encode('UsernameCasePreserved')
-Traceback (most recent call last):
-  ...
-UnicodeEncodeError: 'UsernameCasePreserved' codec can't encode character '\U0001f17a' in position 0: DISALLOWED/symbols
+>>> try:
+...     '\U0001F17Aevin'.encode('UsernameCasePreserved')
+... except UnicodeEncodeError as error:
+...     print(error.reason)
+DISALLOWED/symbols
 
 ```
 
