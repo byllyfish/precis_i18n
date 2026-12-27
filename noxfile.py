@@ -47,10 +47,11 @@ def installed(session):
         shutil.copytree(ROOT / 'test', 'test', ignore=shutil.ignore_patterns('__pycache__'))
         session.run(
             'python', '-I', '-c',
-            'import precis_i18n, sysconfig; from pathlib import Path; '
-            'assert Path(sysconfig.get_path("purelib")) in Path(precis_i18n.__file__).parents',
+            'import precis_i18n, sys, sysconfig, unittest; from pathlib import Path; '
+            'assert Path(sysconfig.get_path("purelib")) in Path(precis_i18n.__file__).parents; '
+            'sys.path.insert(0, str(Path.cwd())); unittest.main(module=None)',
+            *(session.posargs or ['discover']),
         )
-        session.run('python', '-m', 'unittest', *(session.posargs or ['discover']))
 
 
 @nox.session(python='3.13')
