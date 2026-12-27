@@ -40,6 +40,16 @@ class Profile:
         """Profile name."""
         return self._name
 
+    @property
+    def unicode_version(self):
+        """Unicode data version reported by the selected provider."""
+        return self.base.ucd.unidata_version
+
+    @property
+    def unicode_source(self):
+        """Source of the selected Unicode data."""
+        return self.base.ucd.source
+
     def enforce(self, value):
         """Ensure that all characters in `value` are allowed by the profile.
 

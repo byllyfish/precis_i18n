@@ -37,6 +37,20 @@ class UnicodeData:
     def version(self):
         return self._version
 
+    @property
+    def unidata_version(self):
+        """Version reported by the selected Unicode data provider."""
+        return self._ucd.unidata_version
+
+    @property
+    def source(self):
+        """Identify the Unicode data provider used by this adapter."""
+        if self._ucd is unicodedata:
+            return "python"
+        if getattr(self._ucd, "__name__", None) == "unicodedata2":
+            return "unicodedata2"
+        return "custom"
+
     # These methods call through to the underlying unicodedata object.
 
     def category(self, char):

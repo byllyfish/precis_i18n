@@ -25,6 +25,16 @@ class BaseClass:
         self.ucd = ucd
         self.name = name or self.__class__.__name__
 
+    @property
+    def unicode_version(self):
+        """Unicode data version reported by the selected provider."""
+        return self.ucd.unidata_version
+
+    @property
+    def unicode_source(self):
+        """Source of the selected Unicode data."""
+        return self.ucd.source
+
     def enforce(self, value, codec_name=None):
         """Ensure that all characters in `value` are allowed by the string class.
 
