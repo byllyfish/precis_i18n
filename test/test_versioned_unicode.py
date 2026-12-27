@@ -2,6 +2,7 @@ import subprocess
 import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 import unicodedata
 from unittest.mock import patch
 
@@ -12,10 +13,11 @@ from precis_i18n import unicode as database
 class TestVersionedUnicode(unittest.TestCase):
     def test_native_profiles_do_not_load_the_bundled_adapter(self):
         subprocess.run(
-            [sys.executable, '-c',
-             'import sys; from precis_i18n import get_profile; '
+            [sys.executable, '-I', '-c',
+             'import sys; sys.path.insert(0, sys.argv[1]); from precis_i18n import get_profile; '
              'get_profile("UsernameCaseMapped").enforce("Example"); '
-             'assert "precis_i18n._unicode_versioned" not in sys.modules'],
+             'assert "precis_i18n._unicode_versioned" not in sys.modules',
+             str(Path(database.__file__).resolve().parents[1])],
             check=True,
         )
 
