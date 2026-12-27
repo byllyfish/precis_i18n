@@ -30,6 +30,7 @@ setup(
     packages=["precis_i18n"],
     version=version,
     license="MIT",
+    license_files=["LICENSE.txt", "UNICODE-LICENSE.txt"],
     description="PRECIS-i18n: Internationalized Usernames and Passwords",
     long_description=long_description,
     long_description_content_type="text/markdown",
