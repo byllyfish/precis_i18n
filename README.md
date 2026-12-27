@@ -227,3 +227,12 @@ internal tables and pass unit tests:
 -   Check for changes to internal tables used for context rules by
     running `PYTHONPATH=. python tools/check_codepoints.py`. Update the
     corresponding tables in precis_i18n/unicode.py if necessary.
+
+## Local testing
+
+Use [Nox](https://nox.thea.codes/) to run the test suite across the
+supported CPython and PyPy interpreters. Run `nox -l` to list sessions,
+`nox` for native Unicode, `nox -s alternate` for `unicodedata2`, and
+`nox -s installed` to exercise the installed package in isolation.
+`nox -s checks` runs the README examples, syntax checks and type checks.
+Choose a single interpreter with `nox -s tests-3.13`.
