@@ -227,3 +227,37 @@ internal tables and pass unit tests:
 -   Check for changes to internal tables used for context rules by
     running `PYTHONPATH=. python tools/check_codepoints.py`. Update the
     corresponding tables in precis_i18n/unicode.py if necessary.
+
+### Unicode metadata
+
+Profiles and string classes expose their `name` and read-only
+`unicode_version` and `unicode_source` properties. The Unicode source is
+`"python"` for the runtime database, `"unicodedata2"` for that module,
+and `"custom"` for another provider. The version describes the Unicode
+database used by the adapter. See the version-mismatch notes above for
+when Python’s lowercase rules and the database can differ.
+
+### Select bundled Unicode data
+
+Pass `unicode_version="17.0.0"` or `unicode_version="18.0.0"` to
+`get_profile()` to use the bundled character properties, normalization and
+lowercase mappings. Bundled profiles report `unicode_source == "built-in"`.
+The `unicodedata` argument continues to select a legacy module or provider.
+Omitting both arguments selects the runtime Unicode database.
+
+```python
+>>> profile = get_profile('UsernameCaseMapped', unicode_version='17.0.0')
+>>> profile.enforce('Élise')
+'élise'
+>>> profile.unicode_version, profile.unicode_source
+('17.0.0', 'built-in')
+
+```
+
+The reproducible table generator takes the Unicode input versions and checksums
+from `tools/unicode_sources.json`. Place the named files under the matching
+version subdirectories, then run `python tools/generate_unicode_data.py UCD_ROOT
+precis_i18n` from the checkout. Run `PYTHONPATH=. python
+tools/verify_unicode_normalization.py UCD_ROOT` to check the pinned normalization
+vectors. The derived-property tests compare the bundled databases with the
+existing Unicode 17 and 18 reference files.

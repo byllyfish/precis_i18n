@@ -20,6 +20,11 @@ class TestDerivedProperties(unittest.TestCase):
         """
         self._test_derived_props(UnicodeData())
 
+    def test_bundled_derived_props(self):
+        for version in ('17.0.0', '18.0.0'):
+            with self.subTest(version=version):
+                self._test_derived_props(UnicodeData(unicode_version=version))
+
     @unittest.skipIf(unicodedata2 is None, "unicodedata2 not available")
     def test_derived_props_unicodedata2(self):
         """Compare derived properties against a "golden" file using
@@ -44,6 +49,7 @@ class TestDerivedProperties(unittest.TestCase):
                     continue
                 expected = "%04X-%04X %s" % next(derived_props)
                 self.assertEqual(line, expected)
+            self.assertIsNone(next(derived_props, None))
 
 
 def enumerate_derived_props(ucd, begin=0, end=0x00110000):

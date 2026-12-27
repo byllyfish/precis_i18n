@@ -26,7 +26,7 @@ class Profile:
         if casemap is None:
             self._casemap = None
         elif casemap == "lower":
-            self._casemap = _caselower
+            self._casemap = base.ucd.lower
         else:
             raise ValueError("Unknown casemap value: %s" % casemap)
 
@@ -39,6 +39,16 @@ class Profile:
     def name(self):
         """Profile name."""
         return self._name
+
+    @property
+    def unicode_version(self):
+        """Unicode data version reported by the selected provider."""
+        return self.base.ucd.unidata_version
+
+    @property
+    def unicode_source(self):
+        """Source of the selected Unicode data."""
+        return self.base.ucd.source
 
     def enforce(self, value):
         """Ensure that all characters in `value` are allowed by the profile.
@@ -313,7 +323,3 @@ class Nickname(Profile):
     def normalization_rule(self, value):
         # Override
         return self.base.ucd.normalize("NFKC", value)
-
-
-def _caselower(s):
-    return s.lower()
